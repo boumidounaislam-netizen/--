@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نقل ديزاد </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1a2e4c',
+                        orange: '#f28b00',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body class="bg-light font-cairo flex h-screen overflow-hidden text-navy">
+
+    <!-- Mobile Header -->
+    <div
+        class="md:hidden flex bg-navy text-white p-4 justify-between items-center absolute top-0 w-full z-50 shadow-md">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-truck-fast text-orange ml-1 text-2xl"></i>
+            <h1 class="font-bold text-xl">نقل ديزاد - سائق</h1>
+        </div>
+        <button id="mobile-menu-btn"
+            class="text-xl p-2 w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center cursor-pointer"><i
+                class="fa-solid fa-bars"></i></button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="w-80 bg-navy text-white shadow-xl flex flex-col z-40 transition-transform duration-300 flex-shrink-0 absolute md:relative h-full transform translate-x-full md:translate-x-0 pt-16 md:pt-0 right-0">
+        <div class="p-6 border-b border-white/10 flex items-center gap-3">
+            <i class="fa-solid fa-truck-fast text-orange text-3xl hidden md:block"></i>
+            <h1 class="text-2xl font-bold tracking-wide hidden md:block">لوحة السائق</h1>
+        </div>
+
+        <!-- Driver Info Block -->
+        <div class="p-4 border-b border-white/10 flex items-center gap-3 bg-white/5 relative">
+            <div
+                class="w-12 h-12 rounded-full bg-orange flex items-center justify-center font-bold text-xl shadow-lg border-2 border-white/20 relative">
+                أ
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-navy rounded-full"></span>
+            </div>
+            <div class="flex-grow">
+                <h3 class="font-bold text-lg leading-tight">أحمد السائق</h3>
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="flex text-orange text-[10px]">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star-half-stroke"></i>
+                        <span class="text-white/50 mr-1">(120)</span>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="text-white/50 hover:text-white relative p-2" title="الإشعارات">
+                <i class="fa-regular fa-bell text-lg"></i>
+                <span class="absolute top-1 right-2 w-2 h-2 bg-red-500 rounded-full animate-ping"></span>
+            </a>
+        </div>
+
+        <div class="flex-grow p-4 overflow-y-auto space-y-4">
+
+            <!-- Finances Tab -->
+            <div class="bg-white/10 rounded-xl p-4 border border-white/5 shadow-inner">
+                <h4 class="text-sm text-gray-400 mb-2 flex justify-between"><i class="fa-solid fa-wallet"></i> الأرباح
+                    والديون</h4>
+
+                <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs opacity-70">أرباح اليوم:</span>
+                    <span class="font-bold text-green-400" id="total-earnings" dir="ltr">0 DA</span>
+                </div>
+                <div class="flex justify-between items-center mt-2 pt-2 border-t border-white/10">
+                    <span class="text-xs opacity-70 text-red-300 relative group cursor-pointer">
+                        عمولة التطبيق (10%):
+                        <i class="fa-solid fa-info-circle ml-1"></i>
+                    </span>
+                    <span class="font-bold text-red-400" id="admin-commission" dir="ltr">0 DA</span>
+                </div>
+            </div>
+
+            <!-- Requests Area -->
+            <div class="mt-6">
+                <h3 class="font-bold mb-3 border-b border-white/10 pb-2 flex justify-between items-center">
+                    الطلبات الواردة
+                    <span
+                        class="bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-pulse shadow-lg shadow-red-500/50"
+                        id="request-badge">1 جديد</span>
+                </h3>
+
+                <!-- Mock Request Card -->
+                <div class="bg-white rounded-xl text-navy p-4 shadow-lg border-l-4 border-orange transform transition hover:-translate-y-1 relative"
+                    id="request-card">
+                    <div
+                        class="absolute -top-3 -right-3 w-6 h-6 bg-red-500 rounded-full border-2 border-white animate-ping">
+                    </div>
+
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h4 class="font-bold text-lg text-navy">عميل تجريبي</h4>
+                            <p class="text-xs text-gray-500 flex items-center gap-1"><i class="fa-regular fa-clock"></i>
+                                الآن</p>
+                        </div>
+                        <div class="flex flex-col gap-1 items-end">
+                            <span
+                                class="bg-red-100 text-red-600 px-2 py-0.5 rounded text-[10px] font-bold border border-red-200"><i
+                                    class="fa-solid fa-bolt"></i> طلب مستعجل</span>
+                            <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded text-[10px]"><i
+                                    class="fa-solid fa-box"></i> شاحنة متوسطة</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-3 text-sm bg-gray-50 p-2 rounded relative">
+                        <div class="absolute right-3.5 top-4 bottom-4 border-r-2 border-dashed border-gray-300"></div>
+                        <p class="flex items-center gap-2 relative z-10 text-gray-700"><i
+                                class="fa-solid fa-circle-dot text-blue-500 bg-gray-50"></i> بن عكنون، الجزائر</p>
+                        <p class="flex items-center gap-2 relative z-10 text-gray-700"><i
+                                class="fa-solid fa-location-dot text-orange bg-gray-50"></i> باب الزوار، الجزائر</p>
+                    </div>
+
+                    <p class="text-[11px] text-gray-500 mb-3"><i class="fa-solid fa-road"></i> المسافة: 15 كم |
+                        الميزانية التقريبية: <span dir="ltr">~1,500 DA</span></p>
+
+                    <!-- Price Setting -->
+                    <div class="bg-orange/5 border border-orange/10 rounded-lg p-3 mb-3" id="offer-section">
+                        <label class="block text-xs font-bold text-gray-700 mb-2">ضع سعرك (د.ج):</label>
+                        <div class="flex gap-2">
+                            <input type="number" id="driver-price-input"
+                                class="w-full bg-white border border-gray-200 rounded px-2 py-1 text-sm font-bold text-center focus:border-orange focus:ring-1 focus:ring-orange"
+                                value="1500" dir="ltr">
+                        </div>
+                        <button onclick="sendOfferToClient()" id="btn-send-offer"
+                            class="w-full mt-2 bg-navy hover:bg-opacity-90 text-white font-bold py-1.5 rounded text-sm transition-colors shadow">إرسال
+                            العرض للعميل</button>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="acceptRequest()" id="btn-accept-direct"
+                            class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-1.5 rounded transition-colors shadow-sm text-sm hidden">تأكيد
+                            وقبول مباشر</button>
+                        <button onclick="rejectRequest()"
+                            class="w-full bg-gray-100 hover:bg-red-50 text-gray-600 hover:text-red-500 font-bold py-1.5 rounded transition-colors text-sm border border-gray-200 hover:border-red-200">رفض
+                            الطلب</button>
+                    </div>
+                </div>
+
+                <div id="no-requests" class="text-center text-white/50 py-10 hidden">
+                    <i class="fa-solid fa-mug-hot text-4xl mb-3 opacity-50"></i>
+                    <p>لا توجد طلبات حالياً.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-white/10 mt-auto">
+            <a href="index.html"
+                class="flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors w-full p-2 rounded hover:bg-white/5">
+                <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex flex-col relative">
+
+        <!-- Active Trip Banner (Hidden Initially) -->
+        <div id="active-trip-banner"
+            class="bg-green-500 text-white p-4 shadow-lg hidden justify-between items-center z-[500] animate-fade-in relative overflow-hidden">
+            <!-- Decor pattern bg -->
+            <div
+                class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTUgNWgxMHYxMEg1eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=')]">
+            </div>
+
+            <div class="relative z-10 flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center animate-pulse">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-lg">رحلة قيد التنفيذ</h2>
+                    <p class="text-xs opacity-90">العميل بانتظارك</p>
+                </div>
+            </div>
+
+            <!-- Clickable Phone Feature -->
+            <div class="relative z-10">
+                <a href="tel:0776111816"
+                    class="bg-white text-green-600 px-4 py-2 rounded-full font-bold shadow hover:bg-green-50 transition-colors flex items-center gap-2 hover:scale-105 transform border border-transparent hover:border-green-200">
+                    <i class="fa-solid fa-phone-volume animate-bounce"></i> اتصل بالعميل: 0776 11 18 16
+                </a>
+            </div>
+
+            <button onclick="finishTrip()"
+                class="relative z-10 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-bold shadow transition-colors mr-4 border border-red-400">
+                إنهاء الرحلة
+            </button>
+        </div>
+
+        <!-- Map -->
+        <div id="map" class="flex-grow z-10 w-full h-full"></div>
+    </main>
+
+
+    <!-- Mini Chat Box -->
+    <div id="mini-chat"
+        class="fixed bottom-4 left-4 md:bottom-6 md:left-6 w-72 md:w-80 bg-white rounded-xl shadow-[0_0_40px_rgba(0,0,0,0.1)] border border-gray-200 z-[2000] hidden flex-col overflow-hidden transition-transform transform translate-y-4">
+        <div class="bg-navy text-white px-4 py-3 flex justify-between items-center cursor-pointer shadow-md"
+            onclick="toggleMiniChat()">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-comment-dots text-orange text-lg"></i>
+                <h4 class="font-bold text-sm">محادثة العميل</h4>
+            </div>
+            <button onclick="closeMiniChat(event)" class="text-gray-300 hover:text-white"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="p-4 h-56 overflow-y-auto flex flex-col gap-3 bg-gray-50/80" id="chat-messages">
+            <!-- Messages -->
+            <div
+                class="bg-gray-200 text-navy rounded-lg p-2 text-xs text-right self-start rounded-tr-none max-w-[80%] shadow-sm font-semibold">
+                هل يمكنك الوصول في غضون 10 دقائق؟</div>
+        </div>
+        <div class="p-3 bg-white border-t border-gray-100 flex gap-2">
+            <input type="text" id="chat-input"
+                class="flex-grow bg-gray-100 border border-gray-200 rounded-full px-4 py-2 text-xs focus:border-orange focus:ring-0 focus:outline-none transition-colors"
+                placeholder="اكتب رسالة للعميل...">
+            <button onclick="sendChatMessage()"
+                class="w-10 h-10 rounded-full bg-orange text-white flex items-center justify-center hover:bg-opacity-80 shadow hover:scale-105 transition-all"><i
+                    class="fa-solid fa-paper-plane text-sm ml-1"></i></button>
+        </div>
+    </div>
+
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/driver.js"></script>
+</body>
+
+</html>

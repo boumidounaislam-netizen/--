@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نقل ديزاد (Naql DZ) - اللوحة الرئيسية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1a2e4c',
+            orange: '#f28b00',
+            light: '#f8fafc'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-light font-cairo flex flex-col min-h-screen text-navy">
+
+  <!-- Header -->
+  <header class="bg-navy text-white py-4 shadow-md">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.reload()">
+        <i class="fa-solid fa-truck-fast text-orange text-3xl"></i>
+        <h1 class="text-2xl font-bold tracking-wide">نقل ديزاد</h1>
+      </div>
+      <nav class="hidden md:flex gap-6">
+        <a href="#services" class="hover:text-orange transition-colors font-semibold">خدماتنا</a>
+        <a href="#about" class="hover:text-orange transition-colors font-semibold">من نحن</a>
+        <a href="#contact" class="hover:text-orange transition-colors font-semibold">اتصل بنا</a>
+      </nav>
+      <button class="md:hidden text-orange text-2xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow flex items-center justify-center py-12 px-4 relative overflow-hidden">
+    <!-- Background Decor -->
+    <div class="absolute inset-0 bg-navy opacity-5 z-0"
+      style="background-image: radial-gradient(#1a2e4c 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+    <div
+      class="bg-white rounded-3xl shadow-2xl overflow-hidden max-w-4xl w-full flex flex-col md:flex-row z-10 glass-panel">
+
+      <!-- Graphic Section -->
+      <div
+        class="w-full md:w-1/2 bg-navy text-white p-10 flex flex-col justify-center items-center relative overflow-hidden">
+        <div
+          class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-orange rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob">
+        </div>
+        <div
+          class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000">
+        </div>
+
+        <i
+          class="fa-solid fa-map-location-dot text-7xl text-orange mb-6 z-10 hover:scale-110 transition-transform cursor-pointer"></i>
+        <h2 class="text-3xl font-bold mb-4 z-10 text-center">أسرع وسيلة لنقل البضائع</h2>
+        <p class="text-center opacity-80 z-10 mb-8 leading-relaxed">انضم إلى شبكتنا سواء كنت تبحث عن خدمة نقل موثوقة أو
+          ترغب في الانضمام كشريك سائق وتنمية أرباحك.</p>
+
+        <!-- Toggle User Role -->
+        <div
+          class="bg-white/10 p-1 rounded-full flex gap-2 w-full max-w-xs z-10 backdrop-blur-sm border border-white/20">
+          <button id="toggle-customer"
+            class="flex-1 py-2 text-center rounded-full bg-orange text-navy font-bold transition-all shadow-md">عميل</button>
+          <button id="toggle-driver"
+            class="flex-1 py-2 text-center rounded-full text-white font-semibold hover:bg-white/20 transition-all">سائق</button>
+        </div>
+      </div>
+
+      <!-- Auth Form Section -->
+      <div class="w-full md:w-1/2 p-10 bg-white">
+
+        <!-- CUSTOMER FORM -->
+        <div id="customer-form" class="animate-fade-in block">
+          <h3 class="text-2xl font-bold mb-2 text-navy">تسجيل الدخول / إنشاء حساب عميل</h3>
+          <p class="text-gray-500 mb-8 text-sm">أدخل بياناتك لطلب شاحنة نقل الآن</p>
+
+          <form class="space-y-4" onsubmit="event.preventDefault(); showOTP('customer');">
+            <div class="flex flex-col md:flex-row gap-4">
+              <div class="relative w-full md:w-1/2">
+                <i class="fa-regular fa-user absolute right-3 top-3.5 text-gray-400"></i>
+                <input type="text" placeholder="الاسم" required
+                  class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block pl-2 pr-10 py-3 transition-colors">
+              </div>
+              <div class="relative w-full md:w-1/2">
+                <input type="text" placeholder="اللقب" required
+                  class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block px-4 py-3 transition-colors">
+              </div>
+            </div>
+
+            <div class="relative">
+              <i class="fa-solid fa-phone absolute right-3 top-3.5 text-gray-400"></i>
+              <input type="tel" placeholder="رقم الهاتف" required
+                class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block pl-2 pr-10 py-3 transition-colors"
+                dir="ltr" style="text-align: right;">
+            </div>
+
+            <div class="relative">
+              <i class="fa-regular fa-envelope absolute right-3 top-3.5 text-gray-400"></i>
+              <input type="email" placeholder="البريد الإلكتروني" required
+                class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block pl-2 pr-10 py-3 transition-colors"
+                dir="ltr">
+            </div>
+
+            <button type="submit"
+              class="w-full text-white bg-navy hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-blue-300 font-bold rounded-xl text-lg px-5 py-3.5 text-center transition-all shadow-lg hover:shadow-orange/30 mt-6 relative overflow-hidden group">
+              <span class="relative z-10 flex items-center justify-center gap-2">
+                متابعة <i class="fa-solid fa-arrow-left"></i>
+              </span>
+              <div class="absolute inset-0 bg-orange w-0 group-hover:w-full transition-all duration-300 ease-out z-0">
+              </div>
+            </button>
+          </form>
+        </div>
+
+        <!-- DRIVER FORM -->
+        <div id="driver-form" class="hidden">
+          <h3 class="text-2xl font-bold mb-2 text-navy">انضم كشريك سائق</h3>
+          <p class="text-gray-500 mb-6 text-sm">قم بتسجيل شاحنتك وابدأ في كسب المال</p>
+
+          <form class="space-y-4" onsubmit="event.preventDefault(); showOTP('driver');">
+            <div class="flex flex-col md:flex-row gap-4">
+              <div class="relative w-full md:w-1/2">
+                <i class="fa-regular fa-user absolute right-3 top-3.5 text-gray-400"></i>
+                <input type="text" placeholder="الاسم" required
+                  class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block pl-2 pr-10 py-3 transition-colors">
+              </div>
+              <div class="relative w-full md:w-1/2">
+                <input type="text" placeholder="اللقب" required
+                  class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block px-4 py-3 transition-colors">
+              </div>
+            </div>
+
+            <div class="relative mt-4">
+              <i class="fa-solid fa-phone-volume absolute right-3 top-3.5 text-gray-400"></i>
+              <input type="tel" placeholder="رقم الهاتف" required
+                class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block pl-2 pr-10 py-3 transition-colors"
+                dir="ltr" style="text-align: right;">
+            </div>
+
+            <div class="relative mt-4">
+              <i class="fa-regular fa-envelope absolute right-3 top-3.5 text-gray-400"></i>
+              <input type="email" placeholder="البريد الإلكتروني (اختياري)"
+                class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:ring-orange focus:border-orange block pl-2 pr-10 py-3 transition-colors"
+                dir="ltr" style="text-align: right;">
+            </div>
+
+            <div class="mt-4">
+              <label class="block mb-2 text-sm font-bold text-gray-700">نوع الشاحنة المتاحة:</label>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <label class="cursor-pointer relative">
+                  <input type="radio" name="truck-type" value="small" class="peer sr-only" required>
+                  <div
+                    class="rounded-xl border-2 border-gray-200 hover:border-orange/50 p-3 text-center transition-all peer-checked:border-orange peer-checked:bg-orange/10 peer-checked:text-orange h-full flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-truck-pickup text-2xl mb-2"></i>
+                    <p class="text-xs font-bold">صغيرة</p>
+                  </div>
+                </label>
+                <label class="cursor-pointer relative">
+                  <input type="radio" name="truck-type" value="medium" class="peer sr-only">
+                  <div
+                    class="rounded-xl border-2 border-gray-200 hover:border-orange/50 p-3 text-center transition-all peer-checked:border-orange peer-checked:bg-orange/10 peer-checked:text-orange h-full flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-truck text-2xl mb-2"></i>
+                    <p class="text-xs font-bold">متوسطة</p>
+                  </div>
+                </label>
+                <label class="cursor-pointer relative">
+                  <input type="radio" name="truck-type" value="large" class="peer sr-only">
+                  <div
+                    class="rounded-xl border-2 border-gray-200 hover:border-orange/50 p-3 text-center transition-all peer-checked:border-orange peer-checked:bg-orange/10 peer-checked:text-orange h-full flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-truck-moving text-2xl mb-2"></i>
+                    <p class="text-xs font-bold">كبيرة</p>
+                  </div>
+                </label>
+                <label class="cursor-pointer relative">
+                  <input type="radio" name="truck-type" value="depannage" class="peer sr-only">
+                  <div
+                    class="rounded-xl border-2 border-gray-200 hover:border-orange/50 p-3 text-center transition-all peer-checked:border-orange peer-checked:bg-orange/10 peer-checked:text-orange h-full flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-truck-medical text-2xl mb-2"></i>
+                    <p class="text-[10px] font-bold">مساعدة على الطريق</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full text-white bg-orange hover:bg-opacity-90 focus:ring-4 focus:outline-none focus:ring-orange/50 font-bold rounded-xl text-lg px-5 py-3.5 text-center transition-all shadow-lg hover:shadow-orange/40 mt-6 group relative overflow-hidden">
+              <span class="relative z-10 flex items-center justify-center gap-2">
+                تسجيل السائق <i class="fa-solid fa-check"></i>
+              </span>
+              <div class="absolute inset-0 bg-navy w-0 group-hover:w-full transition-all duration-300 ease-out z-0">
+              </div>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- OTP Modal Overlay -->
+  <div id="otp-modal" class="fixed inset-0 bg-navy/80 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+    <div
+      class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full mx-4 transform scale-95 transition-all text-center border-t-4 border-orange">
+      <div class="w-16 h-16 bg-orange/20 text-orange rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fa-solid fa-message text-2xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-2">تأكيد رقم الهاتف</h3>
+      <p class="text-gray-500 text-sm mb-6">لقد أرسلنا رمز التحقق إلى رقم هاتفك.</p>
+
+      <div class="flex gap-2 justify-center mb-6" dir="ltr">
+        <input type="text" maxlength="1"
+          class="w-12 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-lg focus:border-orange focus:ring-0 transition-colors">
+        <input type="text" maxlength="1"
+          class="w-12 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-lg focus:border-orange focus:ring-0 transition-colors">
+        <input type="text" maxlength="1"
+          class="w-12 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-lg focus:border-orange focus:ring-0 transition-colors">
+        <input type="text" maxlength="1"
+          class="w-12 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-lg focus:border-orange focus:ring-0 transition-colors">
+      </div>
+
+      <button id="verify-btn"
+        class="w-full bg-navy text-white font-bold rounded-xl py-3 hover:bg-opacity-90 transition-all flex justify-center items-center gap-2">
+        <span>تحقق والعبور</span>
+        <i class="fa-solid fa-spinner fa-spin hidden" id="verify-spinner"></i>
+      </button>
+      <button onclick="closeOTP()" class="mt-4 text-sm text-gray-400 hover:text-navy transition-colors">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-navy border-t border-white/10 text-white/70 py-6 text-sm">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex gap-6">
+        <a href="mailto:Naql.dz.Bussines@gmail.com"
+          class="hover:text-orange transition-colors flex items-center gap-2"><i class="fa-regular fa-envelope"></i>
+          Naql.dz.Bussines@gmail.com</a>
+        <a href="tel:0776111816" class="hover:text-orange transition-colors flex items-center gap-2" dir="ltr"><i
+            class="fa-solid fa-phone"></i> 0776 11 18 16</a>
+      </div>
+      <p>&copy; 2026 جميع الحقوق محفوظة لـ نقل ديزاد.</p>
+    </div>
+  </footer>
+
+  <style>
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <script src="js/index.js"></script>
+</body>
+
+</html>
